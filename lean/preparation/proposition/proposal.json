@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In a word $w$, the pattern $1\\underline{23}$ occurs if there are positions $i<j<j+1$ with $w_i<w_j<w_{j+1}$. The underline requires the last two positions to be adjacent. The gap from the first position is arbitrary.",
+      "id": "vincular-occurrence",
+      "lean_fragment": "def ZhaoPreimageMultiplicity.Contains123 (word : List Nat) : Prop :=\n  ∃ i : Fin word.length, ∃ j : Fin word.length,\n    i.val < j.val ∧ j.val + 1 < word.length ∧\n      word[i.val]! < word[j.val]! ∧ word[j.val]! < word[j.val + 1]!\n\ninstance (word : List Nat) : Decidable (ZhaoPreimageMultiplicity.Contains123 word) := by\n  unfold ZhaoPreimageMultiplicity.Contains123\n  infer_instance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\mathrm{SC}_{1\\underline{23}}$ starts with an empty stack and reads an input in $S_n$ from left to right. It pushes the next entry if the resulting stack word, read from top to bottom, avoids $1\\underline{23}$. Otherwise it pops the stack top to the output and retries the same input entry. When the input ends, it pops the remaining entries to the output.",
+      "id": "right-greedy-stack",
+      "lean_fragment": "def ZhaoPreimageMultiplicity.push (x : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [x])\n  | a :: stack =>\n    if ZhaoPreimageMultiplicity.Contains123 (x :: a :: stack) then\n      let result := ZhaoPreimageMultiplicity.push x stack\n      (a :: result.1, result.2)\n    else ([], x :: a :: stack)\n\n/-- Process the remaining input, then drain the stack from top to bottom. -/\ndef ZhaoPreimageMultiplicity.process : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | x :: xs, stack =>\n    let result := ZhaoPreimageMultiplicity.push x stack\n    result.1 ++ ZhaoPreimageMultiplicity.process xs result.2\n\ndef ZhaoPreimageMultiplicity.stackSort (input : List Nat) : List Nat :=\n  ZhaoPreimageMultiplicity.process input []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_n$ for the permutations of $\\{1,\\ldots,n\\}$ in one-line notation.",
+      "id": "permutation-domain",
+      "lean_fragment": "def ZhaoPreimageMultiplicity.permutations (n : Nat) : List (List Nat) :=\n  (List.range' 1 n).permutations'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\pi\\in S_n$, $\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)$ is the set of inputs in $S_n$ mapped to $\\pi$.",
+      "id": "preimage-fibre",
+      "lean_fragment": "def ZhaoPreimageMultiplicity.preimageCount (n : Nat) (output : List Nat) : Nat :=\n  (((ZhaoPreimageMultiplicity.permutations n).filter\n    (fun input => ZhaoPreimageMultiplicity.stackSort input == output)).toFinset).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every integer $n\\ge 3$?\n\n$$\n\\left|\\left\\{\\pi\\in S_n :\n  \\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|=2^{n-3}\n\\right\\}\\right|=2n-2.\n$$",
+      "id": "multiplicity-equality",
+      "lean_fragment": "def ZhaoPreimageMultiplicity.multiplicity (n fibreSize : Nat) : Nat :=\n  ((ZhaoPreimageMultiplicity.permutations n).filter\n    (fun output => ZhaoPreimageMultiplicity.preimageCount n output == fibreSize)).length\n\n/-- William Zhao, arXiv:2410.17057v1, Conjecture 5.2, second sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 3 ≤ n →\n    ZhaoPreimageMultiplicity.multiplicity n (2 ^ (n - 3)) = 2 * n - 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f1854ecf8e0643ecf5d0e27664819fc6ccf736af",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the right-greedy stack and counts the outputs with the specified fibre size through finite permutation enumeration.",
+      "credit": "William Zhao proposed the equality in arXiv:2410.17057v1, Conjecture 5.2, second sentence, p. 20. TrureTuring formalized the map and fibre count and refuted the conjunction via its rank clause.",
+      "motivation": "Zhao studies the distribution of inverse-image sizes for restricted stacks. The proposed equality gives the frequency of one specified size at every length.",
+      "statement": "Does the following equality hold for every integer $n\\ge 3$?\n\n$$\n\\left|\\left\\{\\pi\\in S_n :\n  \\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|=2^{n-3}\n\\right\\}\\right|=2n-2.\n$$",
+      "title": "Counting outputs with 2^(n−3) preimages in Zhao’s 1-23 stack (Conjecture 5.2)"
+    },
+    "zh": {
+      "contribution": "Lean 目标定义右贪心栈，并通过有限排列枚举统计恰有指定原像数的输出，忠实表达第二句的计数等式。",
+      "credit": "William Zhao 在 arXiv:2410.17057v1 第 20 页猜想 5.2 第二句提出计数。TrureTuring 给出栈映射和原像计数的形式化，并由第一句的排名反例否证两句合取。",
+      "motivation": "这条猜想研究连缀模式规避栈的原像大小分布，给出每个长度下具有指定原像数的输出排列个数。",
+      "statement": "下列等式是否对每个整数 $n\\ge 3$ 成立？\n\n$$\n\\left|\\left\\{\\pi\\in S_n :\n  \\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|=2^{n-3}\n\\right\\}\\right|=2n-2.\n$$",
+      "title": "Zhao 猜想 5.2：统计规避 1-23 的栈中恰有 2^(n−3) 个原像的输出"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-061929-3B7E-ZhaoVincularStackPreimageMultiplicity",
+  "review_scope": {
+    "boundary_cases": "A stack shorter than three cannot contain the pattern and exhaustion drains it. At n = 3 the exponent is zero, and an empty fibre contributes nothing at any allowed n.",
+    "correspondence": {
+      "conclusion": "The filtered output count with fibre size 2^(n−3) is claimed to equal 2n−2. The question is registered as the positive proposition whose negation can also be verified.",
+      "correspondence": "List membership and absence of repetitions identify the enumerated inputs and outputs with S_n. The two filters give the inner inverse-image cardinality and the outer count.",
+      "definitions": "The adjacent 23 of Section 2.1, the right-greedy stack of Figure 4 and the fibres on the symmetric group are defined by bounded positions, recursion and finite sets respectively.",
+      "hypotheses": "The quantifier and lower bound cover all integer lengths n ≥ 3. Input and output are permutations of the same one-based range.",
+      "reviewer": "site-review-GqzmzqCr3shFsPMeiwm49y7OCgPV0G-wL0131zoRR_4",
+      "scope": "The reviewed target is Zhao's 2024 preprint count clause for the stack avoiding 1 followed by adjacent 23. The companion rank statement has its own frozen target.",
+      "source_statement": "The frozen statement gives the count in the second sentence of Conjecture 5.2, arXiv:2410.17057v1, Section 5, printed page 20."
+    },
+    "dependencies": "The target uses Mathlib list permutations, decidable comparisons and finite sets. The separate disproof imports the fixed TrureTuring development to relate its fibre operations.",
+    "domains": "Natural n under 3 ≤ n corresponds bijectively to the paper's integer lengths. Both filter domains are the repetition-free list of permutations of 1 through n.",
+    "nonvacuity": "The guard is satisfied already at n = 3, where S_n has six elements and the requested fibre size is one. The equality is a substantive assertion for every permitted n.",
+    "preparer": "site-publication-f1854ecf8e0643ecf5d0e27664819fc6ccf736af",
+    "reviewer": "site-review-GqzmzqCr3shFsPMeiwm49y7OCgPV0G-wL0131zoRR_4",
+    "source_sha256": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694",
+    "target_digest": "3b453fece8dd479d0337080a38a200eb8dbc7ac6cd94ab75eba2c512b90e6b54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "Section 5, Conjecture 5.2, second sentence, printed page 20 (arXiv:2410.17057v1).",
+    "path": "README.md",
+    "prior_credit": "William Zhao posed the multiplicity assertion in 2024. The fixed TrureTuring module formalizes the stack map and the multiplicity. Its theorem resultSecondLargest refutes the two-sentence conjunction using the first sentence's rank claim at n = 5. The separate length-seven refutation uses the module's fibre-count definition.",
+    "revision": "f1854ecf8e0643ecf5d0e27664819fc6ccf736af",
+    "sha256": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694"
+  },
+  "source_digest": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694",
+  "sources": {
+    "README.md": {
+      "sha256": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Permutation\nimport Mathlib.Data.Finset.Card\n\n/-- An occurrence of 1-23, with the last two positions adjacent in the word. -/\ndef ZhaoPreimageMultiplicity.Contains123 (word : List Nat) : Prop :=\n  ∃ i : Fin word.length, ∃ j : Fin word.length,\n    i.val < j.val ∧ j.val + 1 < word.length ∧\n      word[i.val]! < word[j.val]! ∧ word[j.val]! < word[j.val + 1]!\n\ninstance (word : List Nat) : Decidable (ZhaoPreimageMultiplicity.Contains123 word) := by\n  unfold ZhaoPreimageMultiplicity.Contains123\n  infer_instance\n\n/-- Try to push the next input letter. If forbidden, emit the top and retry.\n    The pair records the emitted letters and the resulting stack, top first. -/\ndef ZhaoPreimageMultiplicity.push (x : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [x])\n  | a :: stack =>\n    if ZhaoPreimageMultiplicity.Contains123 (x :: a :: stack) then\n      let result := ZhaoPreimageMultiplicity.push x stack\n      (a :: result.1, result.2)\n    else ([], x :: a :: stack)\n\n/-- Process the remaining input, then drain the stack from top to bottom. -/\ndef ZhaoPreimageMultiplicity.process : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | x :: xs, stack =>\n    let result := ZhaoPreimageMultiplicity.push x stack\n    result.1 ++ ZhaoPreimageMultiplicity.process xs result.2\n\ndef ZhaoPreimageMultiplicity.stackSort (input : List Nat) : List Nat :=\n  ZhaoPreimageMultiplicity.process input []\n\n/-- Enumerate each permutation of 1 through n once. -/\ndef ZhaoPreimageMultiplicity.permutations (n : Nat) : List (List Nat) :=\n  (List.range' 1 n).permutations'\n\ndef ZhaoPreimageMultiplicity.preimageCount (n : Nat) (output : List Nat) : Nat :=\n  (((ZhaoPreimageMultiplicity.permutations n).filter\n    (fun input => ZhaoPreimageMultiplicity.stackSort input == output)).toFinset).card\n\ndef ZhaoPreimageMultiplicity.multiplicity (n fibreSize : Nat) : Nat :=\n  ((ZhaoPreimageMultiplicity.permutations n).filter\n    (fun output => ZhaoPreimageMultiplicity.preimageCount n output == fibreSize)).length\n\n/-- William Zhao, arXiv:2410.17057v1, Conjecture 5.2, second sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 3 ≤ n →\n    ZhaoPreimageMultiplicity.multiplicity n (2 ^ (n - 3)) = 2 * n - 2\n",
+    "state": "preparing",
+    "target_digest": "3b453fece8dd479d0337080a38a200eb8dbc7ac6cd94ab75eba2c512b90e6b54"
+  },
+  "target_id": "proposition"
+}

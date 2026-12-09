@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Words of length below three have no such positions. The bounds make each getElem! lookup valid, including at the last allowed adjacent pair.",
+      "clause": "vincular-occurrence",
+      "conclusion": "The two strict inequalities assign the three letters the relative ranks 1, 2 and 3 in order. Their conjunction with the position constraints is precisely the forbidden occurrence.",
+      "definitions": "Section 2.1, pp. 3–4, defines pattern occurrence by an order-isomorphic subsequence, with adjacency for underlined entries. The subscript on p. 20 underlines 23.",
+      "dependencies": "Finite index quantifiers and natural number comparisons give the terminating decision procedure used by the stack transition.",
+      "hypotheses": "The bounds on the two Fin indices and j + 1 place all three terms in the word. The relation i < j allows any gap before the adjacent pair.",
+      "nonvacuity": "The word [1,4,2,3] contains the pattern at positions 0,2,3, with a genuine first gap. Its witness and the empty-stack case exercise both outcomes of the decision.",
+      "quantifiers": "For each proposed stack word, Lean quantifies existentially over the positions i and j. The third position is fixed to j + 1.",
+      "scope_and_credit": "The underlined 23 is visible in Zhao's Conjecture 5.2 and Figure 4 of arXiv:2410.17057v1. Section 2.1 supplies the adjacency convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Push onto an empty stack succeeds. Processing empty input returns the stack as the final output suffix. Rejected pushes terminate because the stack shrinks.",
+      "clause": "right-greedy-stack",
+      "conclusion": "On exhaustion the stack list is already in top-to-bottom pop order. Each step moves a letter between input, stack and output, preserving the permutation of all letters.",
+      "definitions": "The list head represents the stack top. The returned pair contains the emitted prefix and the remaining stack. Process appends that prefix before consuming the remaining input.",
+      "dependencies": "This recursion uses the decidable whole-word occurrence from the preceding clause. Recursion descends on stack length for push and on input length for process.",
+      "hypotheses": "The stack is initially empty and every successful push preserves avoidance. A rejected push emits the current top and tries the same element on the shorter stack.",
+      "nonvacuity": "Figure 4, p. 2, sends 514362 to 632415. Before the final push of 2, it emits 6 and 3 while retrying 2, then drains the stack.",
+      "quantifiers": "For each pending input element the recursive push tests the entire proposed stack. Process repeats the transition for every input letter in its original order.",
+      "scope_and_credit": "Zhao describes the right-greedy process on pp. 1 and 4. Figure 4 fixes the stack direction and the retry order for the underlined 23 variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the domain consists of the six permutations of 1, 2 and 3. The formal enumeration also exists for smaller n, while the final proposition starts at n = 3.",
+      "clause": "permutation-domain",
+      "conclusion": "Every member of S_n appears exactly once. Consequently a length of a filtered enumeration gives the number of distinct output permutations satisfying its predicate.",
+      "definitions": "List.range' 1 n is [1,...,n]. List.mem_permutations' characterizes membership as a list permutation of this exact list.",
+      "dependencies": "The domain argument uses List.mem_permutations', List.permutations_perm_permutations', List.nodup_permutations and List.nodup_range'.",
+      "hypotheses": "The entries in List.range' 1 n are pairwise distinct. Mathlib proves that permutations and permutations' are list permutations of each other and that the former is Nodup here.",
+      "nonvacuity": "For every n, the original ascending word is itself a permutation of the range, giving at least one input and one candidate output.",
+      "quantifiers": "For each length n, the enumeration ranges over all orderings of the same one-based list. The fibre and multiplicity both use this enumeration.",
+      "scope_and_credit": "The paper introduces S_n as the symmetric group on p. 1 and uses one-line notation in Section 2.1. Both input and output in Conjecture 5.2 are in this same group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A permutation outside the image has an empty fibre of cardinality zero. Since the prescribed size is positive for n ≥ 3, such an output cannot contribute to the final count.",
+      "clause": "preimage-fibre",
+      "conclusion": "The result is the finite cardinality of the inverse image of the single chosen permutation under SC with pattern 1 followed by adjacent 23.",
+      "definitions": "The Boolean equality on natural-number lists holds precisely when the computed stack output equals the fixed word. The filtered list is converted to a Finset and counted.",
+      "dependencies": "This count uses Mathlib's List.filter, List.toFinset and Finset.card with decidable equality on List Nat, together with the checked stack definition.",
+      "hypotheses": "Input membership in S_n follows from the enumeration and the equality test imposes the only fibre condition, as required by the inverse-image notation on p. 20.",
+      "nonvacuity": "Every enumerated input produces exactly one output under the recursive stack map, so the inverse image of that output contains that input.",
+      "quantifiers": "For each fixed output permutation and length, the inner filter ranges over every input permutation of that length.",
+      "scope_and_credit": "The inner fibre models Zhao's inverse-image cardinality in the second sentence of Conjecture 5.2, with the single restricted stack of Figure 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the exponent is zero, so the identity asks for four singleton fibres. For n ≥ 3 both subtractions agree with ordinary integer arithmetic.",
+      "clause": "multiplicity-equality",
+      "conclusion": "The outer length equals 2*n−2 in the proposed identity, and the size used by its filter is exactly 2^(n−3). These are the two expressions in Zhao's second sentence.",
+      "definitions": "The multiplicity is the length of the filtered repetition-free output list. It counts outputs with equality of their fibre cardinality to the specified power.",
+      "dependencies": "The outer length uses the checked one-line permutation enumeration and fibre cardinality. The target imports only the listed Mathlib modules and invokes no research theorem.",
+      "hypotheses": "The preceding sentence in Conjecture 5.2 supplies n ≥ 3. The count sentence has the same range, with no additional hypothesis about rank or maximum size.",
+      "nonvacuity": "The lower bound permits n = 3 and n = 7. In particular n = 7 gives a concrete check of the equality between the number of size-sixteen fibres and twelve.",
+      "quantifiers": "For every natural n satisfying 3 ≤ n, the outer filter ranges over every output permutation and selects precisely those whose fibre has the stated size.",
+      "scope_and_credit": "William Zhao states the multiplicity in the second sentence of Conjecture 5.2, p. 20, in the 19 October 2024 preprint. The first sentence assigns a rank to the same size.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "646e0ffcba8a55a0ac10ba7e2fa2553cb985cc0a60621b646439a381261a5a13",
+  "repository": "lean4human/L4H-20261209-061929-3B7E-ZhaoVincularStackPreimageMultiplicity",
+  "reviewer_operation": "site-review-GqzmzqCr3shFsPMeiwm49y7OCgPV0G-wL0131zoRR_4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean together identify the source map, both copies of S_n, the inverse image of each output and the number of outputs with prescribed fibre size. Section 2.1 and Figure 4 pin the adjacency and stack operation. The second sentence of Conjecture 5.2 supplies the equality and inherits n ≥ 3 from the first sentence. The preceding distinct-rank assertion has its own fixed Lean target and is independent of which outputs the count filter selects. Thus the entire count clause under review is represented, including its least permitted length and outputs with empty fibres.",
+  "source_digest": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694",
+  "target_id": "proposition"
+}
