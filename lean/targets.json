@@ -24,6 +24,30 @@
           "value": "这个猜想给出了各长度下该连缀模式规避栈中具有指定原像数的输出排列个数。"
         }
       },
+      "review": {
+        "boundary_cases": "A stack shorter than three cannot contain the pattern and exhaustion drains it. At n = 3 the exponent is zero, and an empty fibre contributes nothing at any allowed n.",
+        "correspondence": {
+          "conclusion": "The filtered output count with fibre size 2^(n−3) is claimed to equal 2n−2. The question is registered as the positive proposition whose negation can also be verified.",
+          "correspondence": "List membership and absence of repetitions identify the enumerated inputs and outputs with S_n. The two filters give the inner inverse-image cardinality and the outer count.",
+          "definitions": "The adjacent 23 of Section 2.1, the right-greedy stack of Figure 4 and the fibres on the symmetric group are defined by bounded positions, recursion and finite sets respectively.",
+          "hypotheses": "The quantifier and lower bound cover all integer lengths n ≥ 3. Input and output are permutations of the same one-based range.",
+          "reviewer": "site-review-GqzmzqCr3shFsPMeiwm49y7OCgPV0G-wL0131zoRR_4",
+          "scope": "The reviewed target is Zhao's 2024 preprint count clause for the stack avoiding 1 followed by adjacent 23. The companion rank statement has its own frozen target.",
+          "source_statement": "The frozen statement gives the count in the second sentence of Conjecture 5.2, arXiv:2410.17057v1, Section 5, printed page 20."
+        },
+        "dependencies": "The target uses Mathlib list permutations, decidable comparisons and finite sets. The separate disproof imports the fixed TrureTuring development to relate its fibre operations.",
+        "domains": "Natural n under 3 ≤ n corresponds bijectively to the paper's integer lengths. Both filter domains are the repetition-free list of permutations of 1 through n.",
+        "evidence": {
+          "audit_sha256": "d206bbe0b08f44094d03dac19735326f2ac1fec2a5066753c88702c8e4b639a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "646e0ffcba8a55a0ac10ba7e2fa2553cb985cc0a60621b646439a381261a5a13"
+        },
+        "nonvacuity": "The guard is satisfied already at n = 3, where S_n has six elements and the requested fibre size is one. The equality is a substantive assertion for every permitted n.",
+        "preparer": "site-publication-f1854ecf8e0643ecf5d0e27664819fc6ccf736af",
+        "reviewer": "site-review-GqzmzqCr3shFsPMeiwm49y7OCgPV0G-wL0131zoRR_4",
+        "source_sha256": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694",
+        "target_digest": "3b453fece8dd479d0337080a38a200eb8dbc7ac6cd94ab75eba2c512b90e6b54"
+      },
       "source": {
         "authors": [
           "William Zhao"
@@ -34,7 +58,7 @@
         "revision": "f1854ecf8e0643ecf5d0e27664819fc6ccf736af",
         "sha256": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b453fece8dd479d0337080a38a200eb8dbc7ac6cd94ab75eba2c512b90e6b54"
     }
   }
