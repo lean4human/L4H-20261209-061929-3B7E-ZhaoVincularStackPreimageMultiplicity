@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-061929-3B7E-ZhaoVincularStackPreimageMultiplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following equality hold for every integer $n\\ge 3$?\n\n$$\n\\left|\\left\\{\\pi\\in S_n :\n  \\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|=2^{n-3}\n\\right\\}\\right|=2n-2.\n$$",
+          "title": "Counting outputs with 2^(n−3) preimages in Zhao’s 1-23 stack (Conjecture 5.2)",
+          "value": "The conjecture specifies how many outputs of the vincular stack have a prescribed fibre size at every length."
+        },
+        "zh": {
+          "statement": "下列等式是否对每个整数 $n\\ge 3$ 成立？\n\n$$\n\\left|\\left\\{\\pi\\in S_n :\n  \\left|\\mathrm{SC}_{1\\underline{23}}^{-1}(\\pi)\\right|=2^{n-3}\n\\right\\}\\right|=2n-2.\n$$",
+          "title": "Zhao 猜想 5.2：统计规避 1-23 的栈中恰有 2^(n−3) 个原像的输出",
+          "value": "这个猜想给出了各长度下该连缀模式规避栈中具有指定原像数的输出排列个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Conjecture 5.2, second sentence, printed page 20 (arXiv:2410.17057v1).",
+        "path": "README.md",
+        "prior_credit": "William Zhao posed the multiplicity assertion in 2024. The fixed TrureTuring module formalizes the stack map and the multiplicity. Its theorem resultSecondLargest refutes the two-sentence conjunction using the first sentence's rank claim at n = 5. The separate length-seven refutation uses the module's fibre-count definition.",
+        "revision": "f1854ecf8e0643ecf5d0e27664819fc6ccf736af",
+        "sha256": "897d5e358a8750897cdd7068502449c5c5e20237b5c4840d2bcd556fa0c6e694"
+      },
+      "state": "preparing",
+      "target_digest": "3b453fece8dd479d0337080a38a200eb8dbc7ac6cd94ab75eba2c512b90e6b54"
+    }
+  }
 }
